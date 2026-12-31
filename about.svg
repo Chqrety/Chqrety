@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 164" width="800" height="164" role="img" aria-label="About Husnul Fikri Averus">
+  <style>
+    .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #34d399; letter-spacing: 1.5px; }
+    .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #f8fafc; }
+    .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 14px; fill: #cbd5e1; }
+    .meta { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #94a3b8; }
+  </style>
+  <rect x="1" y="1" width="798" height="162" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="32" y="38" class="kicker">&gt; ABOUT</text>
+  <text x="32" y="74" class="title">Husnul Fikri Averus</text>
+  <text x="32" y="104" class="sub">Web Developer | UI/UX Designer Undergraduate Informatics Engineering · Working on C…</text>
+  <text x="32" y="134" class="meta">Indonesia · 32 followers · 54 repositories · ★ 0 stars</text>
+
+  <!-- EVOS-blue pixel mascot badge -->
+  <rect x="668" y="28" width="104" height="104" fill="#090d16" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="702" y="54" width="36" height="44" fill="#0055ff"/>
+  <rect x="708" y="48" width="24" height="8" fill="#0055ff"/>
+  <rect x="702" y="96" width="10" height="8" fill="#0055ff"/>
+  <rect x="716" y="96" width="8" height="8" fill="#0055ff"/>
+  <rect x="728" y="96" width="10" height="8" fill="#0055ff"/>
+  <rect x="710" y="64" width="6" height="8" fill="#ffffff"/>
+  <rect x="724" y="64" width="6" height="8" fill="#ffffff"/>
+</svg>
