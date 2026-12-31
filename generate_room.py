@@ -34,16 +34,13 @@ def classify_weather(code):
 def fetch_weather():
     url = (
         f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
-        "&current=temperature_2m,weather_code,is_day&timezone=Asia%2FJakarta"
+        "&daily=weather_code&forecast_days=1&timezone=Asia%2FJakarta"
     )
     data = fetch_json(url)
-    cur = (data or {}).get("current") or {}
-    temp = cur.get("temperature_2m")
-    code = cur.get("weather_code", 2)
-    is_day = bool(cur.get("is_day", 1))
+    codes = ((data or {}).get("daily") or {}).get("weather_code") or []
+    code = codes[0] if codes else 2
     label, kind = classify_weather(code)
-    temp_str = f"{round(temp)}°C" if isinstance(temp, (int, float)) else "--°C"
-    return {"city": CITY, "temp": temp_str, "label": label, "kind": kind, "is_day": is_day}
+    return {"city": CITY, "temp": "--°C", "label": label, "kind": kind, "is_day": True}
 
 
 def fetch_commits(username):

@@ -41,9 +41,15 @@
   <!-- Window frame & animated live weather -->
   <rect x="36" y="36" width="200" height="144" fill="#334155"/>
   <g clip-path="url(#window-clip)">
-    <rect x="44" y="44" width="184" height="128" fill="#4fa3e3"/>
-    <g class="cloud-a"><rect x="64" y="72" width="56" height="16" fill="#e2e8f0"/><rect x="76" y="62" width="32" height="12" fill="#e2e8f0"/></g>
-    <g class="cloud-b"><rect x="136" y="88" width="48" height="14" fill="#e2e8f0" opacity="0.9"/><rect x="146" y="80" width="24" height="10" fill="#e2e8f0" opacity="0.9"/></g>
+    <rect x="44" y="44" width="184" height="128" fill="#2b4162"/>
+    <g class="cloud-a"><rect x="64" y="72" width="56" height="16" fill="#64748b"/><rect x="76" y="62" width="32" height="12" fill="#64748b"/></g>
+    <g class="cloud-b"><rect x="136" y="88" width="48" height="14" fill="#64748b" opacity="0.9"/><rect x="146" y="80" width="24" height="10" fill="#64748b" opacity="0.9"/></g>
+    <rect x="68" y="96" width="3" height="10" fill="#7dd3fc" class="rain-a"/>
+    <rect x="92" y="108" width="3" height="10" fill="#7dd3fc" class="rain-b"/>
+    <rect x="116" y="98" width="3" height="10" fill="#7dd3fc" class="rain-a"/>
+    <rect x="142" y="104" width="3" height="10" fill="#7dd3fc" class="rain-b"/>
+    <rect x="166" y="114" width="3" height="10" fill="#7dd3fc" class="rain-a"/>
+    <rect x="186" y="100" width="3" height="10" fill="#7dd3fc" class="rain-b"/>
     <rect x="44" y="150" width="24" height="22" fill="#0f172a" opacity="0.75"/>
     <rect x="72" y="140" width="20" height="32" fill="#0f172a" opacity="0.75"/>
     <rect x="96" y="154" width="28" height="18" fill="#0f172a" opacity="0.75"/>
@@ -72,7 +78,7 @@
   <text x="314" y="84" class="mono" fill="#94a3b8">$ git log --oneline -f</text>
   <g clip-path="url(#screen-clip)">
     <g class="log-scroll">
-      <text x="314" y="108" class="mono" fill="#a7f3d0">Chqrety: fix: clip &amp; loop monitor c…</text><text x="314" y="128" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel room</text><text x="314" y="148" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 from C…</text><text x="314" y="168" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task progre…</text><text x="314" y="188" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text><text x="314" y="208" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text><text x="314" y="228" class="mono" fill="#a7f3d0">Chqrety: fix: clip &amp; loop monitor c…</text><text x="314" y="248" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel room</text><text x="314" y="268" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 from C…</text><text x="314" y="288" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task progre…</text><text x="314" y="308" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text><text x="314" y="328" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text>
+      <text x="314" y="108" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel room</text><text x="314" y="128" class="mono" fill="#a7f3d0">Chqrety: fix: clip &amp; loop monitor c…</text><text x="314" y="148" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 from C…</text><text x="314" y="168" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task progre…</text><text x="314" y="188" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text><text x="314" y="208" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text><text x="314" y="228" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel room</text><text x="314" y="248" class="mono" fill="#a7f3d0">Chqrety: fix: clip &amp; loop monitor c…</text><text x="314" y="268" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 from C…</text><text x="314" y="288" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task progre…</text><text x="314" y="308" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text><text x="314" y="328" class="mono" fill="#a7f3d0">SavorBite: fix: update axios config…</text>
     </g>
   </g>
   <rect x="314" y="196" width="7" height="10" fill="#38bdf8" class="blink"/>
