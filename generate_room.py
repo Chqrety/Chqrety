@@ -72,7 +72,7 @@ def fetch_commits(username):
             msg = (c.get("commit", {}).get("message") or "").splitlines()[0].strip()
             if msg:
                 lines.append(f"{short_name}: {msg}")
-            if len(lines) >= 5:
+            if len(lines) >= 6:
                 return lines
     return lines or ["no recent public commits"]
 
@@ -85,60 +85,92 @@ def weather_scene(w):
 
     parts = [f'<rect x="44" y="44" width="184" height="128" fill="{sky}"/>']
     if is_day and kind == "clear":
-        parts.append('<rect x="176" y="60" width="24" height="24" fill="#ffd166"/>')
-        parts.append('<rect x="180" y="56" width="16" height="32" fill="#ffd166" opacity="0.5"/>')
+        parts.append('<rect x="176" y="60" width="24" height="24" fill="#ffd166" class="sun-pulse"/>')
+        parts.append('<rect x="180" y="56" width="16" height="32" fill="#ffd166" class="sun-glow"/>')
     elif not is_day:
         parts.append('<rect x="180" y="60" width="18" height="18" fill="#fef3c7"/>')
         parts.append(f'<rect x="186" y="60" width="12" height="12" fill="{sky}"/>')
-        for sx, sy in ((64, 62), (96, 74), (138, 58), (156, 86)):
-            parts.append(f'<rect x="{sx}" y="{sy}" width="4" height="4" fill="#e2e8f0" opacity="0.8"/>')
+        for idx, (sx, sy) in enumerate(((64, 62), (96, 74), (138, 58), (156, 86))):
+            cls = "star-a" if idx % 2 == 0 else "star-b"
+            parts.append(f'<rect x="{sx}" y="{sy}" width="4" height="4" fill="#e2e8f0" class="{cls}"/>')
 
     if kind in ("cloudy", "rain", "storm"):
         cloud_col = "#e2e8f0" if is_day and kind == "cloudy" else "#64748b"
-        parts.append(f'<rect x="72" y="76" width="56" height="16" fill="{cloud_col}"/>')
-        parts.append(f'<rect x="84" y="66" width="32" height="12" fill="{cloud_col}"/>')
-        parts.append(f'<rect x="140" y="88" width="48" height="14" fill="{cloud_col}" opacity="0.9"/>')
+        parts.append(
+            f'<g class="cloud-a"><rect x="64" y="72" width="56" height="16" fill="{cloud_col}"/>'
+            f'<rect x="76" y="62" width="32" height="12" fill="{cloud_col}"/></g>'
+        )
+        parts.append(
+            f'<g class="cloud-b"><rect x="136" y="88" width="48" height="14" fill="{cloud_col}" opacity="0.9"/>'
+            f'<rect x="146" y="80" width="24" height="10" fill="{cloud_col}" opacity="0.9"/></g>'
+        )
 
     if kind in ("rain", "storm"):
-        for rx, ry in ((76, 102), (96, 114), (116, 104), (144, 108), (164, 118), (180, 104)):
-            parts.append(
-                f'<rect x="{rx}" y="{ry}" width="3" height="10" fill="#7dd3fc" class="rain"/>'
-            )
+        for idx, (rx, ry) in enumerate(((68, 96), (92, 108), (116, 98), (142, 104), (166, 114), (186, 100))):
+            cls = "rain-a" if idx % 2 == 0 else "rain-b"
+            parts.append(f'<rect x="{rx}" y="{ry}" width="3" height="10" fill="#7dd3fc" class="{cls}"/>')
+
     if kind == "storm":
-        parts.append('<polygon points="148,96 138,120 148,120 140,142 160,114 150,114" fill="#fde047"/>')
+        parts.append(
+            '<polygon points="148,96 138,120 148,120 140,142 160,114 150,114" fill="#fde047" class="flash"/>'
+        )
 
     # Semarang skyline silhouette at bottom of window
     for bx, bw, bh in ((44, 24, 22), (72, 20, 32), (96, 28, 18), (128, 22, 36), (154, 30, 24), (188, 40, 28)):
         parts.append(f'<rect x="{bx}" y="{172 - bh}" width="{bw}" height="{bh}" fill="#0f172a" opacity="0.75"/>')
-    return "\n  ".join(parts)
+    return "\n    ".join(parts)
 
 
 def render_svg(weather, commits):
+    items = commits[:6] or ["no recent public commits"]
+    loop_items = items + items
+    row_h = 20
+    loop_dist = len(items) * row_h
+
     commit_rows = []
-    for idx, line in enumerate(commits[:5]):
-        clipped = line[:42] + ("..." if len(line) > 42 else "")
-        y = 108 + idx * 20
+    for idx, line in enumerate(loop_items):
+        clipped = line[:35] + ("…" if len(line) > 35 else "")
+        y = 108 + idx * row_h
         commit_rows.append(
-            f'<text x="316" y="{y}" class="mono" fill="#a7f3d0">{html.escape(clipped)}</text>'
+            f'<text x="314" y="{y}" class="mono" fill="#a7f3d0">{html.escape(clipped)}</text>'
         )
 
-    weather_text = html.escape(f"{weather['city']} · {weather['temp']} · {weather['label']}")
     user_title = html.escape(f"{USERNAME}@github:~/studio")
+    scroll_sec = max(6, len(items) * 2)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Pixel studio for {html.escape(USERNAME)}">
+  <defs>
+    <clipPath id="window-clip"><rect x="44" y="44" width="184" height="128"/></clipPath>
+    <clipPath id="screen-clip"><rect x="306" y="92" width="308" height="104"/></clipPath>
+  </defs>
   <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }}
-    .label {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #cbd5e1; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }}
     .blink {{ animation: blink 1.1s steps(2, start) infinite; }}
     .tail {{ transform-origin: 734px 232px; animation: wag 2.4s ease-in-out infinite; }}
     .eye {{ animation: eye-blink 4.5s infinite; }}
     .steam {{ animation: float-up 2.6s ease-in-out infinite; }}
-    .rain {{ animation: fall 0.9s linear infinite; }}
+    .sun-pulse {{ transform-origin: 188px 72px; animation: pulse 3s ease-in-out infinite; }}
+    .sun-glow {{ animation: glow 3s ease-in-out infinite; }}
+    .star-a {{ animation: twinkle 2.2s ease-in-out infinite; }}
+    .star-b {{ animation: twinkle 3.1s ease-in-out 0.8s infinite; }}
+    .cloud-a {{ animation: drift-a 9s ease-in-out infinite; }}
+    .cloud-b {{ animation: drift-b 11s ease-in-out infinite; }}
+    .rain-a {{ animation: fall 0.8s linear infinite; }}
+    .rain-b {{ animation: fall 0.8s linear 0.4s infinite; }}
+    .flash {{ animation: lightning 4.5s infinite; }}
+    .log-scroll {{ animation: scroll-log {scroll_sec}s linear infinite; }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     @keyframes wag {{ 0%, 100% {{ transform: rotate(-6deg); }} 50% {{ transform: rotate(10deg); }} }}
     @keyframes eye-blink {{ 0%, 92%, 100% {{ transform: scaleY(1); }} 95% {{ transform: scaleY(0.1); }} }}
     @keyframes float-up {{ 0%, 100% {{ transform: translateY(0px); opacity: 0.6; }} 50% {{ transform: translateY(-6px); opacity: 0.15; }} }}
-    @keyframes fall {{ 0% {{ transform: translateY(0px); opacity: 0.9; }} 100% {{ transform: translateY(18px); opacity: 0.1; }} }}
+    @keyframes pulse {{ 0%, 100% {{ transform: scale(1); }} 50% {{ transform: scale(1.08); }} }}
+    @keyframes glow {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 0.7; }} }}
+    @keyframes twinkle {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.95; }} }}
+    @keyframes drift-a {{ 0%, 100% {{ transform: translateX(-10px); }} 50% {{ transform: translateX(18px); }} }}
+    @keyframes drift-b {{ 0%, 100% {{ transform: translateX(12px); }} 50% {{ transform: translateX(-16px); }} }}
+    @keyframes fall {{ 0% {{ transform: translateY(-10px); opacity: 0.95; }} 100% {{ transform: translateY(34px); opacity: 0.05; }} }}
+    @keyframes lightning {{ 0%, 86%, 90%, 94%, 100% {{ opacity: 0; }} 88%, 92% {{ opacity: 1; }} }}
+    @keyframes scroll-log {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY(-{loop_dist}px); }} }}
   </style>
 
   <!-- Room background & desk -->
@@ -146,13 +178,14 @@ def render_svg(weather, commits):
   <rect x="0" y="236" width="800" height="64" fill="#1e293b"/>
   <rect x="0" y="236" width="800" height="4" fill="#334155"/>
 
-  <!-- Window frame & live weather -->
+  <!-- Window frame & animated live weather -->
   <rect x="36" y="36" width="200" height="144" fill="#334155"/>
-  {weather_scene(weather)}
+  <g clip-path="url(#window-clip)">
+    {weather_scene(weather)}
+  </g>
   <rect x="134" y="44" width="4" height="128" fill="#334155"/>
   <rect x="44" y="106" width="184" height="4" fill="#334155"/>
   <rect x="32" y="180" width="208" height="8" fill="#475569"/>
-  <text x="36" y="204" class="label">{weather_text}</text>
 
   <!-- Bookshelf & language books -->
   <rect x="650" y="64" width="114" height="8" fill="#475569"/>
@@ -162,15 +195,19 @@ def render_svg(weather, commits):
   <rect x="708" y="38" width="14" height="26" fill="#ec4899"/>
   <rect x="724" y="34" width="14" height="30" fill="#8b5cf6"/>
 
-  <!-- Computer monitor (latest commits) -->
+  <!-- Computer monitor (looping commits) -->
   <rect x="292" y="36" width="336" height="184" rx="4" fill="#334155"/>
   <rect x="302" y="46" width="316" height="164" fill="#090d16"/>
   <rect x="444" y="220" width="32" height="16" fill="#475569"/>
   <rect x="416" y="232" width="88" height="6" fill="#64748b"/>
-  <text x="316" y="66" class="mono" fill="#38bdf8">{user_title}</text>
-  <text x="316" y="86" class="mono" fill="#94a3b8">$ git log --oneline -n 5</text>
-  {"".join(commit_rows)}
-  <rect x="316" y="196" width="8" height="12" fill="#38bdf8" class="blink"/>
+  <text x="314" y="66" class="mono" fill="#38bdf8">{user_title}</text>
+  <text x="314" y="84" class="mono" fill="#94a3b8">$ git log --oneline -f</text>
+  <g clip-path="url(#screen-clip)">
+    <g class="log-scroll">
+      {"".join(commit_rows)}
+    </g>
+  </g>
+  <rect x="314" y="196" width="7" height="10" fill="#38bdf8" class="blink"/>
 
   <!-- Coffee mug -->
   <rect x="248" y="212" width="22" height="24" fill="#e2e8f0"/>
@@ -197,10 +234,12 @@ def render_svg(weather, commits):
 
 
 def run_tests():
-    for kind in ("clear", "rain", "storm"):
+    for kind in ("clear", "cloudy", "rain", "storm"):
         w = {"city": "Semarang", "temp": "29°C", "label": kind.title(), "kind": kind, "is_day": True}
-        svg = render_svg(w, ["heavn: feat(ui) <test> & fix"])
-        assert svg.startswith("<svg ") and "Semarang" in svg
+        svg = render_svg(w, ["heavn: feat(ui) <test> & fix with a very long commit message"])
+        assert svg.startswith("<svg ")
+        assert 'id="screen-clip"' in svg and 'class="log-scroll"' in svg
+        assert "Semarang ·" not in svg
         assert "&lt;test&gt; &amp; fix" in svg
     print("Self-test passed.")
 
