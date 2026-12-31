@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="./projects.svg" width="100%" alt="Chqrety's pinned projects" />
+  <img src="./stack.svg" width="100%" alt="Chqrety's tech stack" />
 </p>
 
 <p align="center">

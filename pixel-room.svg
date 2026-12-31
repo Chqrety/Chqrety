@@ -44,8 +44,8 @@
   <!-- Wall clock -->
   <circle cx="652" cy="62" r="24" fill="#334155"/>
   <circle cx="652" cy="62" r="19" fill="#f1f5f9"/>
-  <line x1="652" y1="62" x2="654" y2="72" stroke="#0b132b" stroke-width="3" stroke-linecap="square"/>
-  <line x1="652" y1="62" x2="640" y2="71" stroke="#0055ff" stroke-width="2" stroke-linecap="square"/>
+  <line x1="652" y1="62" x2="650" y2="72" stroke="#0b132b" stroke-width="3" stroke-linecap="square"/>
+  <line x1="652" y1="62" x2="665" y2="70" stroke="#0055ff" stroke-width="2" stroke-linecap="square"/>
   <rect x="650" y="60" width="4" height="4" fill="#0b132b"/>
 
   <!-- Window & animated weather -->
@@ -96,7 +96,7 @@
   <rect x="412" y="240" width="26" height="14" fill="#475569"/>
   <rect x="394" y="250" width="62" height="4" fill="#64748b"/>
   <text x="318" y="122" class="mono" fill="#38bdf8">$ git log --oneline -f</text>
-  <g clip-path="url(#screen-clip)"><g class="log-scroll"><text x="318" y="148" class="mono" fill="#a7f3d0">Chqrety: feat: full 4-block pixe…</text><text x="318" y="166" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel roo…</text><text x="318" y="184" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 fro…</text><text x="318" y="202" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task pro…</text><text x="318" y="220" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text><text x="318" y="238" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text><text x="318" y="256" class="mono" fill="#a7f3d0">Chqrety: feat: full 4-block pixe…</text><text x="318" y="274" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel roo…</text><text x="318" y="292" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 fro…</text><text x="318" y="310" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task pro…</text><text x="318" y="328" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text><text x="318" y="346" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text></g></g>
+  <g clip-path="url(#screen-clip)"><g class="log-scroll"><text x="318" y="148" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel stu…</text><text x="318" y="166" class="mono" fill="#a7f3d0">Chqrety: feat: full 4-block pixe…</text><text x="318" y="184" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 fro…</text><text x="318" y="202" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task pro…</text><text x="318" y="220" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text><text x="318" y="238" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text><text x="318" y="256" class="mono" fill="#a7f3d0">Chqrety: chore: update pixel stu…</text><text x="318" y="274" class="mono" fill="#a7f3d0">Chqrety: feat: full 4-block pixe…</text><text x="318" y="292" class="mono" fill="#a7f3d0">heavn: Merge pull request #4 fro…</text><text x="318" y="310" class="mono" fill="#a7f3d0">heavn: docs(tasks): add task pro…</text><text x="318" y="328" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text><text x="318" y="346" class="mono" fill="#a7f3d0">SavorBite: fix: update axios con…</text></g></g>
 
   <!-- Coffee mug -->
   <rect x="506" y="234" width="18" height="20" fill="#f1f5f9"/>

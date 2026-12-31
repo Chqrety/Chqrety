@@ -2,7 +2,6 @@
 """Generate 4 Pixel Studio SVGs (room, about, projects, activity) for Chqrety."""
 
 import datetime
-import hashlib
 import html
 import json
 import math
@@ -34,16 +33,6 @@ query($login: String!) {
     bio
     location
     followers { totalCount }
-    pinnedItems(first: 4, types: REPOSITORY) {
-      nodes {
-        ... on Repository {
-          name
-          description
-          stargazerCount
-          primaryLanguage { name color }
-        }
-      }
-    }
     repositories(first: 20, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
       totalCount
       nodes {
@@ -141,8 +130,7 @@ def fetch_github_data(username):
 
     if gql:
         repos = (gql.get("repositories") or {}).get("nodes") or []
-        pinned = (gql.get("pinnedItems") or {}).get("nodes") or []
-        projects = (pinned or repos)[:4]
+        projects = repos[:4]
         cal = (gql.get("contributionsCollection") or {}).get("contributionCalendar") or {}
         weeks = (cal.get("weeks") or [])[-26:]
         cur_streak, best_streak = compute_streaks(cal.get("weeks") or [])
@@ -450,54 +438,42 @@ def render_about_svg(profile):
 '''
 
 
-def identicon_pixels(seed, x0, y0, color):
-    digest = hashlib.md5(seed.encode("utf-8")).digest()
-    rects = []
-    for row in range(5):
-        for col in range(3):
-            if digest[(row * 3 + col) % len(digest)] % 2 == 0:
-                for c in ({col, 4 - col}):
-                    rects.append(
-                        f'<rect x="{x0 + c * 10}" y="{y0 + row * 10}" width="10" height="10" fill="{color}"/>'
-                    )
-    return "".join(rects)
+STACK_ITEMS = [
+    ("TypeScript", "#3178c6"),
+    ("React", "#61dafb"),
+    ("Next.js", "#f8fafc"),
+    ("Tailwind", "#38bdf8"),
+    ("Node.js", "#22c55e"),
+    ("Laravel", "#ff2d20"),
+    ("PHP", "#777bb4"),
+    ("Python", "#3776ab"),
+    ("Figma", "#a259ff"),
+    ("MySQL", "#00758f"),
+    ("Git", "#f05032"),
+    ("Docker", "#2496ed"),
+]
 
 
-def render_projects_svg(projects):
-    cards = []
-    positions = [(0, 46), (408, 46), (0, 174), (408, 174)]
-    for (cx, cy), proj in zip(positions, projects[:4]):
-        name = html.escape(proj["name"][:24])
-        desc = (proj.get("description") or "A project in progress.").strip()
-        line1 = html.escape(desc[:34])
-        line2 = html.escape(desc[34:66] + ("…" if len(desc) > 66 else ""))
-        stars = proj.get("stargazerCount", 0)
-        lang = proj.get("primaryLanguage") or {}
-        lname = html.escape(lang.get("name") or "Code")
-        lcol = lang.get("color") or "#38bdf8"
-        sprite = identicon_pixels(proj["name"], cx + 29, cy + 31, lcol)
-        cards.append(
-            f'<rect x="{cx + 1}" y="{cy}" width="390" height="114" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="2"/>'
-            f'<rect x="{cx + 18}" y="{cy + 20}" width="72" height="72" rx="8" fill="#161b22"/>'
-            f'{sprite}'
-            f'<text x="{cx + 106}" y="{cy + 36}" class="pname">{name}</text>'
-            f'<text x="{cx + 106}" y="{cy + 58}" class="pdesc">{line1}</text>'
-            f'<text x="{cx + 106}" y="{cy + 74}" class="pdesc">{line2}</text>'
-            f'<text x="{cx + 106}" y="{cy + 98}" class="pmeta" fill="#34d399">★ {stars}</text>'
-            f'<circle cx="{cx + 300}" cy="{cy + 94}" r="5" fill="{lcol}"/>'
-            f'<text x="{cx + 310}" y="{cy + 98}" class="pmeta" fill="#94a3b8">{lname}</text>'
+def render_stack_svg():
+    badges = []
+    for idx, (label, color) in enumerate(STACK_ITEMS):
+        col, row = idx % 4, idx // 4
+        x = 32 + col * 186
+        y = 58 + row * 44
+        badges.append(
+            f'<rect x="{x}" y="{y}" width="174" height="34" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>'
+            f'<rect x="{x + 12}" y="{y + 11}" width="12" height="12" rx="2" fill="{color}"/>'
+            f'<text x="{x + 34}" y="{y + 22}" class="sname">{html.escape(label)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" width="800" height="292" role="img" aria-label="Pinned Projects">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 206" width="800" height="206" role="img" aria-label="Tech Stack">
   <style>
-    .kicker {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 700; fill: #34d399; letter-spacing: 2px; }}
-    .pname {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 15px; font-weight: 700; fill: #f8fafc; }}
-    .pdesc {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #94a3b8; }}
-    .pmeta {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }}
+    .kicker {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #34d399; letter-spacing: 1.5px; }}
+    .sname {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #e2e8f0; }}
   </style>
-  <text x="4" y="24" class="kicker">&gt; PROJECTS</text>
-  <line x1="138" y1="19" x2="796" y2="19" stroke="#30363d" stroke-width="2" stroke-dasharray="4 4"/>
-  {"".join(cards)}
+  <rect x="1" y="1" width="798" height="204" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="32" y="38" class="kicker">&gt; TECH STACK</text>
+  {"".join(badges)}
 </svg>
 '''
 
@@ -515,21 +491,21 @@ def render_activity_svg(activity):
             col = "#161b22" if cnt == 0 else "#0e4429" if cnt < 3 else "#006d32" if cnt < 6 else "#26a641" if cnt < 10 else "#39d353"
             cells.append(f'<rect x="{32 + wi * 15}" y="{64 + di * 15}" width="11" height="11" rx="2" fill="{col}"/>')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 196" width="800" height="196" role="img" aria-label="GitHub Activity">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 216" width="800" height="216" role="img" aria-label="GitHub Activity">
   <style>
     .kicker {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #34d399; letter-spacing: 1.5px; }}
     .slabel {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #94a3b8; letter-spacing: 1px; }}
     .sval {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 18px; font-weight: 700; fill: #f8fafc; }}
   </style>
-  <rect x="1" y="1" width="798" height="194" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="1" y="1" width="798" height="214" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
   <text x="32" y="38" class="kicker">&gt; ACTIVITY</text>
   {"".join(cells)}
   <text x="480" y="74" class="slabel">CURRENT STREAK</text>
-  <text x="480" y="96" class="sval">{activity['current_streak']} days</text>
-  <text x="480" y="122" class="slabel">BEST STREAK</text>
-  <text x="480" y="144" class="sval">{activity['best_streak']} days</text>
-  <text x="480" y="170" class="slabel">THIS YEAR</text>
-  <text x="480" y="188" class="sval">{activity['total']}</text>
+  <text x="480" y="94" class="sval">{activity['current_streak']} days</text>
+  <text x="480" y="120" class="slabel">BEST STREAK</text>
+  <text x="480" y="140" class="sval">{activity['best_streak']} days</text>
+  <text x="480" y="166" class="slabel">THIS YEAR</text>
+  <text x="480" y="186" class="sval">{activity['total']}</text>
 </svg>
 '''
 
@@ -537,7 +513,6 @@ def render_activity_svg(activity):
 def run_tests():
     sample_data = {
         "profile": {"name": "Chqrety", "bio": "Web Dev <test>", "location": "Indonesia", "followers": 10, "repos": 20, "stars": 5, "working_on": "heavn"},
-        "projects": [{"name": f"repo-{i}", "description": "Desc & more", "stargazerCount": i, "primaryLanguage": {"name": "Python", "color": "#3572A5"}} for i in range(4)],
         "commits": ["heavn: feat(ui) <test> & fix"],
         "langs": [("Python", "#3572A5")],
         "activity": {"weeks": [], "current_streak": 2, "best_streak": 6, "total": 100},
@@ -547,7 +522,7 @@ def run_tests():
         assert room.startswith("<svg ") and "CHQRETY" in room and "#0055ff" in room
         assert "&lt;test&gt; &amp; fix" in room
     assert "&gt; ABOUT" in render_about_svg(sample_data["profile"])
-    assert "&gt; PROJECTS" in render_projects_svg(sample_data["projects"])
+    assert "&gt; TECH STACK" in render_stack_svg()
     assert "&gt; ACTIVITY" in render_activity_svg(sample_data["activity"])
     print("Self-test passed.")
 
@@ -562,7 +537,7 @@ if __name__ == "__main__":
     outputs = {
         "pixel-room.svg": render_room_svg(weather, data),
         "about.svg": render_about_svg(data["profile"]),
-        "projects.svg": render_projects_svg(data["projects"]),
+        "stack.svg": render_stack_svg(),
         "activity.svg": render_activity_svg(data["activity"]),
     }
     for fname, content in outputs.items():
